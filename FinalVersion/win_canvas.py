@@ -160,3 +160,11 @@ def open_win_canvas(root):
                              font=("Arial Rounded MT Bold", 20, "bold"),
                              bg="#E2E8F0", fg="#334155", height=2, command=regresar)
     btn_regresar.grid(row=2, column=1, sticky="ew", padx=(12, 30), pady=(8, 20))
+
+
+#Es el panel de estadísticas para los papás y maestros. Arriba tiene un reloj con la fecha, la hora y cuánto tiempo lleva abierta la sesión.
+#A la izquierda hay una gráfica de barras con cuántas veces se usó cada categoría (Comida, Sociable, Ayuda y Baño), con la primera y la última vez que el niño tocó algo
+#A la derecha aparecen el total de veces que se comunicó, la necesidad más repetida, las alertas de ruido, dolor o urgencia, el horario más activo y el historial de lo último que pidió.
+#Al abrir la ventana se llama a obtener_estadisticas() de registro.py, que regresa todos los datos ya calculados. La gráfica la dibujamos a mano en un tk.Canvas: dibujar_barras() busca la categoría que más se usó y, con esa, calcula la altura de cada barra para que la más alta mida 200 píxeles.
+#Cada barra se hace con create_rectangle() y su número y nombre con create_text(). El reloj se actualiza solo cada segundo con win.after(1000, actualizar_reloj), y el tiempo de sesión se saca restando la hora actual menos INICIO_SESION.
+#La ventana se divide en dos paneles con Frame y grid. El botón de reiniciar llama a limpiar_datos(), que borra el historial con reiniciar_estadisticas() y deja todos los datos y la gráfica en cero. El de regresar cierra la ventana y vuelve a mostrar el menú con deiconify().
