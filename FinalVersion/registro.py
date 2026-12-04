@@ -107,3 +107,17 @@ def obtener_estadisticas():
 def reiniciar_estadisticas():
     if os.path.exists(ARCHIVO):
         os.remove(ARCHIVO)
+
+
+#Este archivo no es una ventana que vea el niño. 
+#Es la parte que guarda y analiza todo lo que toca en la app. Gracias a él, los papás y maestros pueden ver en el panel de estadísticas qué pide más el niño, a qué hora se comunica más y si hubo alertas de dolor, ruido o urgencia.
+
+#Cuando el niño toca un botón, la función registrar_uso() toma la fecha y la hora con datetime.now() y escribe una línea en el archivo historial_uso.txt con la fecha, la hora, la categoría y la palabra
+#Usamos el modo "a" para que cada registro se agregue al final sin borrar los anteriores. La función obtener_estadisticas() lee todas las líneas, las separa con split(" | ") y va contando el total, 
+#cuántas veces se usó cada categoría, cuántas alertas hubo y si fue en la mañana, la tarde o la noche.
+#Con un diccionario cuenta cuántas veces se repitió cada palabra para sacar la más usada, y arma el historial con lo más reciente primero usando [::-1].
+#Si el archivo no existe o está vacío, regresa todo en cero para que la app no truene.
+#Por último, reiniciar_estadisticas() borra el archivo con os.remove() para empezar de cero.
+
+
+
