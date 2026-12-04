@@ -113,3 +113,17 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
+
+#Es la primera ventana que se abre al correr el programa: el menú principal de Mi Voz. Arriba dice "Toca un dibujo para hablar" y
+#abajo hay cuatro botones grandes con dibujos y colores distintos: Comida, Saludar, Ayuda y Baño. 
+#Hasta abajo hay dos botones chicos y grises, uno de Estadísticas para adultos y otro para cerrar el programa, que dejamos así a propósito para que no distraigan al niño.
+
+
+#Al inicio importamos la función que abre cada ventana desde su propio archivo (open_win_home, open_win_form, open_win_list, open_win_table y open_win_canvas), así el código queda separado en módulos. 
+#Creamos la ventana con tk.Tk() y acomodamos los botones con grid; con weight=1 en las filas y columnas se estiran para llenar toda la pantalla.
+#Cada botón dice su nombre en voz alta con hablar(), que usa el comando say de Mac con un & para que la app no se congele mientras habla. Luego esconde el menú con withdraw() y abre la ventana que le toca, pasándole root para poder regresar después. 
+#Al final, root.mainloop() mantiene la app abierta.
