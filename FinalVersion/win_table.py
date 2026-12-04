@@ -2,6 +2,8 @@ import tkinter as tk
 import os
 from registro import registrar_uso
 
+# revisar los comentarios hechos en commits
+
 def hablar(texto):
     os.system('say -r 155 "' + texto + '" &')
 
