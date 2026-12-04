@@ -88,3 +88,22 @@ def open_win_list(root):
     btn_regresar = tk.Button(win, text="⬅️  Regresar al menú", font=("Arial Rounded MT Bold", 20, "bold"),
                              bg="#E2E8F0", fg="#334155", height=2, command=regresar)
     btn_regresar.grid(row=3, column=0, columnspan=3, sticky="ew", padx=30, pady=(10, 24))
+
+
+
+
+
+#Es la ventana de Ayuda, la más importante para emergencias. Le permite al niño avisar si se siente mal o si algo le molesta.
+#Tiene seis botones grandes con dibujo y color: Ayuda urgente, Tengo dolor, Medicina, Llamar a casa, Mucho ruido y Descansar. Abajo está el botón para regresar al menú.
+#
+
+
+
+#La ventana es un Toplevel que se abre desde el menú y recibe root para poder volver a él. Cada botón llama a su propia función, como decir_urgente() o decir_dolor().
+#Esa función guarda lo que se tocó en la categoría "Ayuda" con registrar_uso() y lo dice en voz alta con hablar(), con una frase completa como "Por favor, necesito ayuda urgente".
+#Los botones van en una cuadrícula de 3 columnas y 2 filas con grid, y con weight=1 y sticky="nsew" se estiran para llenar la pantalla.
+#Lo que se toca en Ayuda urgente, Tengo dolor y Mucho ruido se cuenta como alerta en el panel de estadísticas, para que los papás o maestros sepan cuántas veces pasó.
+#La función regresar() cierra la ventana y vuelve a mostrar el menú con deiconify().
+#Con win.protocol("WM_DELETE_WINDOW", regresar), cerrar con la X también regresa al menú.
+#
+
