@@ -90,3 +90,18 @@ def open_win_table(root):
     btn_regresar = tk.Button(win, text="⬅️  Regresar al menú", font=("Arial Rounded MT Bold", 20, "bold"),
                              bg="#E2E8F0", fg="#334155", height=2, command=regresar)
     btn_regresar.grid(row=3, column=0, columnspan=3, sticky="ew", padx=30, pady=(10, 24))
+
+
+
+
+
+#Es la ventana de Baño e higiene. Le sirve al niño para avisar que necesita ir al baño o pedir ayuda con su aseo.
+#Tiene seis botones grandes con dibujo y color: Ir al baño, Lavar manos, Bañarme, Necesito papel, Lavar dientes y Cambiar ropa. Abajo está el botón para regresar al menú.
+
+
+#La ventana es un Toplevel que se abre desde el menú y recibe root para poder volver a él.Cada botón llama a su propia función, como decir_bano() o decir_manos().
+
+#Esa función guarda lo que se tocó en la categoría "Baño" con registrar_uso() y lo dice en voz alta con hablar(), usando una frase completa como "Necesito ir al baño".
+#Los botones van en una cuadrícula de 3 columnas y 2 filas con grid, y con weight=1 y sticky="nsew" se hacen grandes y fáciles de tocar.
+#La función regresar() cierra la ventana y vuelve a mostrar el menú con deiconify(), y con win.protocol("WM_DELETE_WINDOW", regresar) cerrar con la X también regresa al menú.
+
