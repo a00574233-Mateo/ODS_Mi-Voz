@@ -92,3 +92,19 @@ def open_win_home(root):
     btn_regresar = tk.Button(win, text="⬅️  Regresar al menú", font=("Arial Rounded MT Bold", 20, "bold"),
                              bg="#E2E8F0", fg="#334155", height=2, command=regresar)
     btn_regresar.grid(row=3, column=0, columnspan=3, sticky="ew", padx=30, pady=(10, 24))
+
+
+
+
+
+#Es la ventana de Comida y bebida. Sirve para que el niño diga lo que quiere comer o tomar sin tener que hablar.
+#Tiene seis botones grandes, cada uno con un dibujo y un color distinto: Agua / Sed, Tengo hambre, Fruta, Leche / Jugo, Galleta / Pan y Ya terminé.
+#Abajo está el botón para regresar al menú.
+#
+#
+
+#Esta ventana es un Toplevel que se abre desde el menú y recibe root para poder volver a él.
+#Cada botón llama a su propia función, como decir_agua() o decir_hambre().
+#Esa función guarda lo que se tocó en la categoría "Comida" con registrar_uso() y lo dice en voz alta con hablar(), usando una frase completa como "Quiero agua, tengo sed" para que el adulto entienda bien.
+#Los botones están acomodados con grid en una cuadrícula de 3 columnas y 2 filas; con weight=1 y sticky="nsew" se hacen grandes y fáciles de tocar. La función regresar() cierra la ventana y vuelve a mostrar el menú con deiconify().
+#Con win.protocol("WM_DELETE_WINDOW", regresar), si se cierra con la X también se regresa al menú.
