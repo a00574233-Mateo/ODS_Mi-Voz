@@ -88,3 +88,14 @@ def open_win_form(root):
     btn_regresar = tk.Button(win, text="⬅️  Regresar al menú", font=("Arial Rounded MT Bold", 20, "bold"),
                              bg="#E2E8F0", fg="#334155", height=2, command=regresar)
     btn_regresar.grid(row=3, column=0, columnspan=3, sticky="ew", padx=30, pady=(10, 24))
+
+
+
+
+
+#Es la ventana de Saludar. Le sirve al niño para convivir con otras personas: saludar, dar las gracias, decir que sí o que no, pedir jugar y despedirse.
+#Tiene seis botones grandes con un dibujo y un color diferente cada uno, para que los reconozca fácil. Abajo está el botón para regresar al menú.
+
+#La ventana es un Toplevel que se abre desde el menú y recibe root para poder volver a él. Cada botón tiene su propia función, como decir_hola() o decir_gracias().
+#Esa función guarda lo que se tocó en la categoría "Sociable" con registrar_uso() y lo dice en voz alta con hablar(), con una frase completa como "Hola, cómo estás". Los botones están en una cuadrícula de 3 columnas y 2 filas con grid, y con weight=1 y sticky="nsew" se estiran para ocupar toda la pantalla.
+#La función regresar() cierra la ventana y vuelve a mostrar el menú con deiconify(). Con win.protocol("WM_DELETE_WINDOW", regresar), si se cierra con la X también se regresa al menú y la app no se queda escondida.
